@@ -476,7 +476,7 @@ document.getElementById('todStopBtn').addEventListener('click', () => {
 /* ================= BACKEND (Flask API) ================= */
 // Backend address. Served by Flask on port 5000 -> same origin (''); opened any other way
 // (Live Server, double-click file) -> call the Flask server directly.
-const API_BASE = window.location.port === "https://game-hub-1-hx5y.onrender.com";
+const API_BASE = "https://game-hub-1-hx5y.onrender.com";
 
 
 const toastEl = document.getElementById('toast');

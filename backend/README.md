@@ -1,4 +1,4 @@
-# Hema's Mini Game Hub (Frontend + Flask Backend)
+# Mini Game Hub (Frontend + Flask Backend)
 
 ## Folder structure
 ```

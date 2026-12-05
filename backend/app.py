@@ -105,7 +105,9 @@ def index():
 @app.after_request
 def add_cors_headers(resp):
     if request.path.startswith("/api/"):
-        resp.headers["Access-Control-Allow-Origin"] = "*"
+        resp.headers["Access-Control-Allow-Origin"] =  (
+            "https://game-hub-frontend-three.vercel.app"
+        )
         resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
         resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
     return resp

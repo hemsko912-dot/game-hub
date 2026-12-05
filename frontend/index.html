@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hema's Mini Game Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+  <div class="card">
+
+    <!-- HOME MENU -->
+    <!-- INTRO (first thing the visitor sees) -->
+    <div class="screen active" id="screen-intro">
+      <div class="intro">
+        <div class="float-emojis" aria-hidden="true"><span>🎯</span><span>🪢</span><span>✊</span><span>🔤</span><span>⭕</span><span>🎲</span></div>
+        <div class="logo">🎮</div>
+        <h1 class="intro-title">Hema's Mini Game Hub</h1>
+        <p class="subtitle">6 fun games • Single or Multiplayer</p>
+        <button class="action play-btn" id="playBtn">▶ Play</button>
+      </div>
+    </div>
+
+    <!-- WHO IS PLAYING -->
+    <div class="screen" id="screen-players">
+      <h1>👥 Who's playing?</h1>
+      <p class="subtitle">Choose how you want to play</p>
+      <div class="mode-row">
+        <button class="mode-btn selected" data-mode="single">🙋 Single Player</button>
+        <button class="mode-btn" data-mode="multi">👥 Multiplayer</button>
+      </div>
+      <div id="countRow" class="hidden">
+        <p class="subtitle">How many players?</p>
+        <div class="count-row">
+          <button class="count-btn selected" data-count="2">2</button>
+          <button class="count-btn" data-count="3">3</button>
+          <button class="count-btn" data-count="4">4</button>
+        </div>
+      </div>
+      <div id="nameFields"></div>
+      <button class="action" id="startGamesBtn">Start Playing →</button>
+    </div>
+
+    <div class="screen" id="screen-home">
+      <h1>🎮 Hema's Mini Game Hub</h1>
+      <p class="subtitle">Pick a game to play</p>
+      <div class="player-bar" id="playerBar"></div>
+      <div class="menu">
+        <button class="menu-item" data-target="guess">
+          <span class="emoji">🎯</span>
+          <span><span class="label">Guess the Number</span><br><span class="desc">Find the number between 1-100</span></span>
+        </button>
+        <button class="menu-item" data-target="hangman">
+          <span class="emoji">🪢</span>
+          <span><span class="label">Hangman</span><br><span class="desc">Guess the word letter by letter</span></span>
+        </button>
+        <button class="menu-item" data-target="rps">
+          <span class="emoji">✊</span>
+          <span><span class="label">Rock Paper Scissors</span><br><span class="desc">Beat the computer</span></span>
+        </button>
+        <button class="menu-item" data-target="scramble">
+          <span class="emoji">🔤</span>
+          <span><span class="label">Word Scramble</span><br><span class="desc">Unscramble the letters</span></span>
+        </button>
+        <button class="menu-item" data-target="ttt">
+          <span class="emoji">⭕</span>
+          <span><span class="label">Tic-Tac-Toe</span><br><span class="desc">Play with a friend, X vs O</span></span>
+        </button>
+        <button class="menu-item" data-target="tod">
+          <span class="emoji">🎲</span>
+          <span><span class="label">Truth or Dare</span><br><span class="desc">Coin toss decides: Heads = Truth, Tails = Dare</span></span>
+        </button>
+        <button class="menu-item" data-target="leaderboard">
+          <span class="emoji">🏆</span>
+          <span><span class="label">Leaderboard</span><br><span class="desc">Top players saved by the backend</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- GUESS THE NUMBER -->
+    <div class="screen" id="screen-guess">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>🎯 Guess the Number</h1>
+      <p class="subtitle">Between 1 and 100</p>
+      <div id="guessPlayArea">
+        <input type="number" id="guessInput" placeholder="Enter your guess" min="1" max="100">
+        <button class="action" id="guessBtn">Guess</button>
+        <div class="feedback" id="guessFeedback"></div>
+        <div class="scoreboard"><div>Attempts<span id="guessAttempts">0</span></div></div>
+        <div class="history" id="guessHistory"></div>
+      </div>
+      <div id="guessWinArea" class="hidden">
+        <div class="feedback win" id="guessWinMsg"></div>
+        <button class="action" id="guessPlayAgainBtn">Play Again</button>
+      </div>
+    </div>
+
+    <!-- HANGMAN -->
+    <div class="screen" id="screen-hangman">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>🪢 Hangman</h1>
+      <p class="subtitle">Guess the word before it's too late</p>
+      <svg class="hangman-svg" id="hangmanSvg" viewBox="0 0 200 200" width="140" height="140">
+        <line x1="20" y1="190" x2="120" y2="190" stroke="currentColor" stroke-width="4" />
+        <line x1="50" y1="190" x2="50" y2="20" stroke="currentColor" stroke-width="4" />
+        <line x1="50" y1="20" x2="130" y2="20" stroke="currentColor" stroke-width="4" />
+        <line x1="130" y1="20" x2="130" y2="40" stroke="currentColor" stroke-width="4" />
+        <circle id="part-head" class="hidden" cx="130" cy="55" r="15" stroke="currentColor" stroke-width="4" fill="none"/>
+        <line id="part-body" class="hidden" x1="130" y1="70" x2="130" y2="120" stroke="currentColor" stroke-width="4" />
+        <line id="part-arm-left" class="hidden" x1="130" y1="85" x2="110" y2="105" stroke="currentColor" stroke-width="4" />
+        <line id="part-arm-right" class="hidden" x1="130" y1="85" x2="150" y2="105" stroke="currentColor" stroke-width="4" />
+        <line id="part-leg-left" class="hidden" x1="130" y1="120" x2="112" y2="150" stroke="currentColor" stroke-width="4" />
+        <line id="part-leg-right" class="hidden" x1="130" y1="120" x2="148" y2="150" stroke="currentColor" stroke-width="4" />
+      </svg>
+      <div class="word-display" id="hangmanWordDisplay"></div>
+      <div class="feedback" id="hangmanStatus"></div>
+      <div class="keyboard" id="hangmanKeyboard"></div>
+      <button class="action hidden" id="hangmanNewBtn">New Word</button>
+    </div>
+
+    <!-- ROCK PAPER SCISSORS -->
+    <div class="screen" id="screen-rps">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>✊ Rock Paper Scissors</h1>
+      <p class="subtitle">Pick one to play against the computer</p>
+      <div class="choices">
+        <button class="choice-btn" data-choice="rock">✊</button>
+        <button class="choice-btn" data-choice="paper">✋</button>
+        <button class="choice-btn" data-choice="scissors">✌️</button>
+      </div>
+      <div class="battle">
+        <div class="battle-side"><div class="battle-emoji" id="rpsUserEmoji">❔</div><div class="battle-label">You</div></div>
+        <div class="vs">VS</div>
+        <div class="battle-side"><div class="battle-emoji" id="rpsComputerEmoji">❔</div><div class="battle-label">Computer</div></div>
+      </div>
+      <div class="feedback" id="rpsResult"></div>
+      <div class="scoreboard">
+        <div>Wins<span id="rpsWins">0</span></div>
+        <div>Ties<span id="rpsTies">0</span></div>
+        <div>Losses<span id="rpsLosses">0</span></div>
+      </div>
+      <button class="action secondary" id="rpsResetBtn" style="margin-top:14px;">Reset Score</button>
+      <button class="action" id="rpsSaveBtn">Save Score to Leaderboard</button>
+    </div>
+
+    <!-- WORD SCRAMBLE -->
+    <div class="screen" id="screen-scramble">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>🔤 Word Scramble</h1>
+      <p class="subtitle">Unscramble the letters</p>
+      <div class="word-display" id="scrambledWord" style="font-size:1.7rem; background: rgba(99,102,241,0.08); border-radius:14px; padding:16px 8px;"></div>
+      <input type="text" id="scrambleInput" placeholder="Type your answer">
+      <button class="action" id="scrambleSubmitBtn">Submit Guess</button>
+      <button class="action secondary" id="scrambleSkipBtn">Skip / New Word</button>
+      <button class="action" id="scrambleSaveBtn">Save Score to Leaderboard</button>
+      <div class="feedback" id="scrambleFeedback"></div>
+      <div class="scoreboard">
+        <div>Correct<span id="scrambleCorrect">0</span></div>
+        <div>Wrong<span id="scrambleWrong">0</span></div>
+        <div>Round<span id="scrambleRound">0</span></div>
+      </div>
+    </div>
+
+    <!-- TIC TAC TOE -->
+    <div class="screen" id="screen-ttt">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>⭕ Tic-Tac-Toe</h1>
+      <p class="subtitle">Two players, same device</p>
+      <div class="ttt-status" id="tttStatus"></div>
+      <div class="ttt-board" id="tttBoard"></div>
+      <div class="scoreboard">
+        <div>X Wins<span id="tttXWins">0</span></div>
+        <div>O Wins<span id="tttOWins">0</span></div>
+        <div>Draws<span id="tttDraws">0</span></div>
+      </div>
+      <button class="action" id="tttNewRoundBtn" style="margin-top:14px;">New Round</button>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="screen" id="screen-leaderboard">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>🏆 Leaderboard</h1>
+      <p class="subtitle">Top 10 players per game</p>
+      <select id="leaderboardGame">
+        <option value="guess">Guess the Number</option>
+        <option value="hangman">Hangman</option>
+        <option value="rps">Rock Paper Scissors</option>
+        <option value="scramble">Word Scramble</option>
+      </select>
+      <table class="lb-table">
+        <thead><tr><th>#</th><th>Player</th><th id="lbUnit">Score</th></tr></thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+
+    <!-- TRUTH OR DARE -->
+    <div class="screen" id="screen-tod">
+      <button class="back-btn" data-back>← Back to menu</button>
+      <h1>🎲 Truth or Dare</h1>
+      <p class="subtitle">Toss the coin — Heads = Truth, Tails = Dare</p>
+
+      <div id="todSetup">
+        <input type="number" id="todCount" min="2" max="20" value="2" placeholder="Number of players (2-20)">
+        <div class="tod-names" id="todNames"></div>
+        <div class="feedback" id="todSetupMsg"></div>
+        <button class="action" id="todStartBtn">Start Game</button>
+      </div>
+
+      <div id="todPlay" class="hidden">
+        <div class="tod-turn" id="todTurn"></div>
+        <div class="tod-coin" id="todCoin">🪙</div>
+        <div class="feedback" id="todResult"></div>
+        <div class="tod-question" id="todQuestion"></div>
+        <div class="subtitle" id="todHint"></div>
+        <button class="action" id="todTossBtn">🪙 Toss the Coin</button>
+        <button class="action hidden" id="todNextBtn">Next Turn</button>
+        <button class="action secondary hidden" id="todAgainBtn">🔄 Different question</button>
+        <button class="action secondary" id="todStopBtn">Stop Game</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

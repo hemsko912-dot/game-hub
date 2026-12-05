@@ -102,17 +102,23 @@ def index():
 
 
 # Allow the frontend to be opened from another origin (Live Server, file://) during development
+ALLOWED_ORIGINS = {
+    "https://game-hub-frontend-three.vercel.app",
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+}
+
+
 @app.after_request
 def add_cors_headers(resp):
     if request.path.startswith("/api/"):
-        resp.headers["Access-Control-Allow-Origin"] =  (
-            "https://game-hub-frontend-three.vercel.app"
-        )
+        origin = request.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS:
+            resp.headers["Access-Control-Allow-Origin"] = origin
+            resp.headers["Vary"] = "Origin"
         resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
         resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
     return resp
-
-
 # ---------- Truth / Dare questions API ----------
 @app.get("/api/questions")
 def get_question():

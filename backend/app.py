@@ -1,4 +1,4 @@
-"""Hema's Mini Game Hub - Flask backend.
+"""Mini Game Hub - Flask backend.
 
 Run:  python app.py   ->  open http://127.0.0.1:5000
 """
